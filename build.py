@@ -38,6 +38,8 @@ SITE_TITLE_EN = "Untitled"
 SITE_DESC = "장치, 사진, 데이터, 인프라스트럭처에 관한 비정기 기록"
 SITE_DESC_EN = "Irregular notes on devices, photography, data and infrastructure"
 AUTHOR = "김익현 Ikhyun Gim"
+# 영어 켜기: False면 토글이 숨고 한국어로만 보임. 번역이 준비되면 True로.
+ENGLISH = False
 SITE_URL = "https://kimkhimgim.github.io"  # 개인 도메인으로 옮기면 바꾸기 (RSS용)
 
 MAX_WIDTH = 960           # 디더링 이미지 최대 가로 픽셀
@@ -184,15 +186,39 @@ def page_weight_fill(path: Path, extra_files):
     path.write_text(txt, encoding="utf-8")
 
 
+def bi(ko, en):
+    """한국어/영어 짝. 영어가 없으면 한국어만 (두 모드 모두에서 보임)."""
+    if not en:
+        return ko
+    return f'<span class="ko">{ko}</span><span class="en" lang="en">{en}</span>'
+
+
 def post_list_html(posts, root):
     rows = []
     for p in posts:
-        en = f'<span class="en">{html.escape(p["title_en"])}</span>' if p["title_en"] else ""
+        t = bi(html.escape(p["title"]), html.escape(p["title_en"]))
         rows.append(
             f'<li><a href="{root}p/{p["slug"]}/index.html"><time>{p["date"].replace("-", ".")}</time>'
-            f'<span class="t">{html.escape(p["title"])}</span>{en}</a></li>'
+            f'<span class="t">{t}</span></a></li>'
         )
     return '<ol class="list">' + "\n".join(rows) + "</ol>"
+
+
+LANG_HEAD = (
+    "(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}"
+    "if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}"
+    "document.documentElement.dataset.lang=l;document.documentElement.lang=l})();"
+)
+LANG_TOGGLE = (
+    '<nav class="lang-toggle" aria-label="언어 Language">'
+    '<button type="button" data-set="ko">한</button><span>/</span>'
+    '<button type="button" data-set="en">EN</button></nav>'
+)
+LANG_FOOT = (
+    "<script>document.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){"
+    "var l=b.dataset.set;document.documentElement.dataset.lang=l;document.documentElement.lang=l;"
+    "try{localStorage.setItem('lang',l)}catch(e){}}});</script>"
+)
 
 
 def base(title, body, root):
@@ -204,6 +230,9 @@ def base(title, body, root):
         desc=SITE_DESC,
         body=body,
         author=AUTHOR,
+        lang_head=LANG_HEAD if ENGLISH else "",
+        toggle=LANG_TOGGLE if ENGLISH else "",
+        lang_foot=LANG_FOOT if ENGLISH else "",
     )
 
 
@@ -243,21 +272,20 @@ def build():
         sizes = {}
         ko = render_body(p["body_ko"], p, out_dir, sizes)
         en = render_body(p["body_en"], p, out_dir, sizes) if p["body_en"] else ""
-        lang_switch = (
-            '<nav class="lang"><a href="#ko">한국어</a> / <a href="#en">English</a></nav>'
-            if en else ""
-        )
-        en_block = f'<div class="body" id="en" lang="en">{en}</div>' if en else ""
+        if en:
+            bodies = f'<div class="body ko">{ko}</div><div class="body en" lang="en">{en}</div>'
+        else:
+            bodies = (
+                '<p class="en note" lang="en">This post is in Korean only. '
+                'English translation in preparation.</p>'
+                f'<div class="body">{ko}</div>'
+            )
         tags = " ".join(f"<span>{html.escape(t)}</span>" for t in p["tags"])
-        title_en = f'<p class="title-en">{html.escape(p["title_en"])}</p>' if p["title_en"] else ""
         body = tpl("post.html").substitute(
-            title=html.escape(p["title"]),
-            title_en=title_en,
+            title=bi(html.escape(p["title"]), html.escape(p["title_en"])),
             date=p["date"].replace("-", "."),
             tags=tags,
-            lang_switch=lang_switch,
-            ko=ko,
-            en_block=en_block,
+            bodies=bodies,
         )
         f = out_dir / "index.html"
         f.write_text(base(p["title"], body, "../../"), encoding="utf-8")
@@ -265,7 +293,7 @@ def build():
 
     # 첫 페이지
     body = tpl("index.html").substitute(
-        desc=SITE_DESC, desc_en=SITE_DESC_EN, list=post_list_html(posts, "")
+        desc=bi(SITE_DESC, SITE_DESC_EN), list=post_list_html(posts, "")
     )
     f = OUT / "index.html"
     f.write_text(base(SITE_TITLE, body, ""), encoding="utf-8")
@@ -278,16 +306,16 @@ def build():
         d.mkdir(parents=True, exist_ok=True)
         target = by_slug.get(s["target"])
         if target:
+            t = bi(html.escape(target["title"]), html.escape(target["title_en"]))
             lead = (
-                f'<p class="next">이어지는 글 → <a href="../../p/{target["slug"]}/index.html">'
-                f'{html.escape(target["title"])}</a></p>'
+                f'<p class="next">{bi("이어지는 글", "Continue")} → '
+                f'<a href="../../p/{target["slug"]}/index.html">{t}</a></p>'
             )
         else:
             lead = ""
-        work_en = f' <span class="en">{html.escape(s["work_en"])}</span>' if s["work_en"] else ""
         body = tpl("sticker.html").substitute(
             work=html.escape(s["work"]),
-            work_en=work_en,
+            work_en=html.escape(s["work_en"] or s["work"]),
             code=html.escape(s["code"]),
             lead=lead,
             list=post_list_html(posts, "../../"),

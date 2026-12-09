@@ -1,24 +1,27 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
 <meta name="description" content="$desc">
 <meta name="theme-color" content="#0c0c0c">
+<script>$lang_head</script>
 <link rel="stylesheet" href="${root}style.css">
 <link rel="alternate" type="application/rss+xml" href="${root}rss.xml">
 </head>
 <body>
 <header class="site">
-  <a href="${root}index.html">$site_title <span class="en">$site_title_en</span></a>
+  <a class="home" href="${root}index.html"><span class="ko">$site_title</span><span class="en" lang="en">$site_title_en</span></a>
+  $toggle
 </header>
 <main>
 $body
 </main>
 <footer class="site">
   <p>$author</p>
-  <p class="weight">이 페이지의 무게 · page weight {{WEIGHT}}</p>
+  <p class="weight"><span class="ko">이 페이지의 무게</span><span class="en" lang="en">Page weight</span> {{WEIGHT}}</p>
 </footer>
+$lang_foot
 </body>
 </html>
