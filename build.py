@@ -146,6 +146,7 @@ def excerpt(md, n=40):
         if not line or line.startswith("!["):
             continue
         line = re.sub(r"\\(.)", r"\1", line).rstrip()
+        line = re.sub(r"<(https?://[^>]+)>", r"\1", line)
         return line if len(line) <= n else line[:n].rstrip() + "…"
     return ""
 
