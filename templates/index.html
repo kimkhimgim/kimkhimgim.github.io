@@ -1,3 +1,13 @@
+<script>
+/* 새로고침하면 맨 위에서 시작. 연도 바로가기(#y2024 등)나 이전 스크롤 위치로 내려가지 않게. */
+(function () {
+  var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (/^#y\d+/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+})();
+</script>
 <section class="intro">
   <p>$desc</p>
 </section>
