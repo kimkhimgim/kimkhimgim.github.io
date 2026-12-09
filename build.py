@@ -47,7 +47,9 @@ MAX_HEIGHT = 960          # 세로 사진이 너무 길어지지 않게 최대 �
 DITHER = "atkinson"       # "atkinson" 또는 "floyd"
 # 이미지 두 색. 검은 인화지 위에 맺힌 점.
 INK = (231, 228, 220)     # 점(밝은 부분)
-PAPER = (12, 12, 12)      # 바탕(어두운 부분)
+PAPER = (0, 0, 0)         # 바탕: 완전한 검정 = OLED 소자가 꺼진 자리
+# 휴대폰에서 디더링할 때 쓰는 회색조 원본의 최대 크기 (긴 변 기준 픽셀)
+SOURCE_MAX = 1170
 # ────────────────────────────────────────────────────
 
 
@@ -105,6 +107,16 @@ def dither(src: Path, dst: Path):
     dst.parent.mkdir(parents=True, exist_ok=True)
     out.save(dst, optimize=True, bits=1)
     return im.size
+
+
+def gray_source(src: Path, dst: Path):
+    """보는 기기에서 그 화면의 화소 수에 맞춰 디더링할 회색조 원본."""
+    im = ImageOps.exif_transpose(Image.open(src)).convert("L")
+    scale = min(SOURCE_MAX / im.width, SOURCE_MAX / im.height, 1)
+    if scale < 1:
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dst, quality=55, optimize=True, progressive=True)
 
 
 # ── 글 읽기 ─────────────────────────────────────────
@@ -176,16 +188,23 @@ def render_body(md_text, post, out_dir: Path, sizes: dict):
             w, h = dither(src_path, dst)
         else:
             w, h = Image.open(dst).size
-        orig, small = src_path.stat().st_size, dst.stat().st_size
-        sizes[dst] = small
-        cap = f"<span class=\"cap\">{html.escape(alt)}</span>" if alt else ""
+        gsrc = out_dir / f"{stem}.g.jpg"
+        if not gsrc.exists() or gsrc.stat().st_mtime < src_path.stat().st_mtime:
+            gray_source(src_path, gsrc)
+        orig, sent = src_path.stat().st_size, gsrc.stat().st_size
+        sizes[gsrc] = sent
+        a = html.escape(alt)
+        cap = f"<span class=\"cap\">{a}</span>" if alt else ""
         meta = (
-            f"<span class=\"weight\">{human(orig)} → {human(small)}"
-            f" · {w}×{h} · {small / orig * 100:.1f}%</span>"
+            f"<span class=\"weight\">{human(orig)} → {human(sent)}"
+            f" · <span data-px>{w}×{h}</span></span>"
         )
+        # 스크립트가 있으면 canvas에 이 화면의 실제 화소로 디더링,
+        # 없으면 미리 디더링해 둔 PNG를 보여 준다.
         return (
-            f'</p><figure><img src="{stem}.png" alt="{html.escape(alt)}" '
-            f'width="{w}" height="{h}" loading="lazy">'
+            f'</p><figure><canvas class="dither" data-src="{stem}.g.jpg" '
+            f'data-w="{w}" data-h="{h}" width="{w}" height="{h}" role="img" aria-label="{a}"></canvas>'
+            f'<noscript><img src="{stem}.png" alt="{a}" width="{w}" height="{h}"></noscript>'
             f"<figcaption>{cap}{meta}</figcaption></figure><p>"
         )
 
@@ -196,7 +215,7 @@ def render_body(md_text, post, out_dir: Path, sizes: dict):
 # ── 빌드 ────────────────────────────────────────────
 def page_weight_fill(path: Path, extra_files):
     """페이지 무게(HTML+CSS+이미지)를 계산해 {{WEIGHT}} 자리에 넣는다."""
-    css = (OUT / "style.css").stat().st_size
+    css = (OUT / "style.css").stat().st_size + (OUT / "dither.js").stat().st_size
     imgs = sum(f.stat().st_size for f in extra_files)
     txt = path.read_text(encoding="utf-8")
     est = len(txt.encode("utf-8")) + css + imgs
@@ -281,6 +300,7 @@ def build():
             p.unlink()
     OUT.mkdir(exist_ok=True)
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+    shutil.copy(ROOT / "static" / "dither.js", OUT / "dither.js")
 
     posts = [parse_post(d) for d in sorted(POSTS.iterdir()) if (d / "index.md").exists()]
     posts = [p for p in posts if not p["draft"]]
