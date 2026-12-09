@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""
+정적 사이트 생성기 — 글(마크다운) + 사진 → 디더링 → HTML
+
+사용법:
+    python3 build.py
+
+구조:
+    posts/<YYYY-MM-DD-slug>/index.md   글 (머리말 + 본문)
+    posts/<YYYY-MM-DD-slug>/*.jpg      그 글에 쓰는 사진 (원본)
+    stickers.txt                       NFC 스티커별 입구 설정
+    static/style.css                   스타일
+    templates/*.html                   틀
+    site/                              결과물 (이 폴더를 그대로 서버에 올림)
+
+필요한 것: Python 3, Pillow, numpy, markdown
+    pip install pillow numpy markdown
+"""
+
+import html
+import os
+import re
+import shutil
+from pathlib import Path
+from string import Template
+
+import markdown
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).parent
+POSTS = ROOT / "posts"
+OUT = ROOT / "site"
+
+# ── 설정 ────────────────────────────────────────────
+SITE_TITLE = "제목 미정"
+SITE_TITLE_EN = "Untitled"
+SITE_DESC = "장치, 사진, 데이터, 인프라스트럭처에 관한 비정기 기록"
+SITE_DESC_EN = "Irregular notes on devices, photography, data and infrastructure"
+AUTHOR = "김익현 Ikhyun Gim"
+SITE_URL = "https://kimkhimgim.github.io"  # 개인 도메인으로 옮기면 바꾸기 (RSS용)
+
+MAX_WIDTH = 960           # 디더링 이미지 최대 가로 픽셀
+DITHER = "atkinson"       # "atkinson" 또는 "floyd"
+# 이미지 두 색. 검은 인화지 위에 맺힌 점.
+INK = (231, 228, 220)     # 점(밝은 부분)
+PAPER = (12, 12, 12)      # 바탕(어두운 부분)
+# ────────────────────────────────────────────────────
+
+
+def tpl(name):
+    return Template((ROOT / "templates" / name).read_text(encoding="utf-8"))
+
+
+def human(n):
+    if n < 1024:
+        return f"{n} B"
+    if n < 1024 * 1024:
+        return f"{n / 1024:.1f} KB"
+    return f"{n / 1024 / 1024:.2f} MB"
+
+
+# ── 디더링 ──────────────────────────────────────────
+def atkinson(gray):
+    a = gray.astype(np.float32)
+    h, w = a.shape
+    for y in range(h):
+        row = a[y]
+        for x in range(w):
+            old = row[x]
+            new = 255.0 if old >= 128 else 0.0
+            row[x] = new
+            e = (old - new) / 8.0
+            if x + 1 < w:
+                row[x + 1] += e
+            if x + 2 < w:
+                row[x + 2] += e
+            if y + 1 < h:
+                nxt = a[y + 1]
+                if x > 0:
+                    nxt[x - 1] += e
+                nxt[x] += e
+                if x + 1 < w:
+                    nxt[x + 1] += e
+            if y + 2 < h:
+                a[y + 2][x] += e
+    return a >= 128
+
+
+def dither(src: Path, dst: Path):
+    im = Image.open(src)
+    im = im.convert("L")
+    if im.width > MAX_WIDTH:
+        im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
+    if DITHER == "floyd":
+        bits = np.array(im.convert("1", dither=Image.FLOYDSTEINBERG)) > 0
+    else:
+        bits = atkinson(np.array(im))
+    out = Image.fromarray(bits.astype(np.uint8), mode="P")
+    out.putpalette(list(PAPER) + list(INK) + [0] * (254 * 3))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    out.save(dst, optimize=True, bits=1)
+    return im.size
+
+
+# ── 글 읽기 ─────────────────────────────────────────
+def parse_post(folder: Path):
+    text = (folder / "index.md").read_text(encoding="utf-8")
+    meta = {}
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                meta[k.strip()] = v.strip()
+        text = text[m.end():]
+    # 영어 본문은 <!-- en --> 아래에
+    parts = re.split(r"^<!--\s*en\s*-->\s*$", text, maxsplit=1, flags=re.M)
+    body_ko = parts[0].strip()
+    body_en = parts[1].strip() if len(parts) > 1 else ""
+    name = folder.name
+    date = meta.get("date") or name[:10]
+    slug = meta.get("slug") or re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name)
+    return {
+        "folder": folder,
+        "slug": slug,
+        "date": date,
+        "title": meta.get("title", slug),
+        "title_en": meta.get("title_en", ""),
+        "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
+        "draft": meta.get("draft", "").lower() in ("true", "yes", "1"),
+        "body_ko": body_ko,
+        "body_en": body_en,
+    }
+
+
+IMG_RE = re.compile(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>')
+
+
+def render_body(md_text, post, out_dir: Path, sizes: dict):
+    raw = markdown.markdown(md_text, extensions=["extra", "sane_lists"])
+
+    def repl(m):
+        alt, src = html.unescape(m.group(1)), m.group(2)
+        src_path = post["folder"] / src
+        if not src_path.exists() or src.startswith("http"):
+            return m.group(0)
+        stem = Path(src).stem
+        dst = out_dir / f"{stem}.png"
+        want_w = min(MAX_WIDTH, Image.open(src_path).width)
+        if (not dst.exists() or dst.stat().st_mtime < src_path.stat().st_mtime
+                or Image.open(dst).width != want_w):
+            w, h = dither(src_path, dst)
+        else:
+            w, h = Image.open(dst).size
+        orig, small = src_path.stat().st_size, dst.stat().st_size
+        sizes[dst] = small
+        cap = f"<span class=\"cap\">{html.escape(alt)}</span>" if alt else ""
+        meta = (
+            f"<span class=\"weight\">{human(orig)} → {human(small)}"
+            f" · {w}×{h} · {small / orig * 100:.1f}%</span>"
+        )
+        return (
+            f'</p><figure><img src="{stem}.png" alt="{html.escape(alt)}" '
+            f'width="{w}" height="{h}" loading="lazy">'
+            f"<figcaption>{cap}{meta}</figcaption></figure><p>"
+        )
+
+    out = IMG_RE.sub(repl, raw)
+    return out.replace("<p></p>", "")
+
+
+# ── 빌드 ────────────────────────────────────────────
+def page_weight_fill(path: Path, extra_files):
+    """페이지 무게(HTML+CSS+이미지)를 계산해 {{WEIGHT}} 자리에 넣는다."""
+    css = (OUT / "style.css").stat().st_size
+    imgs = sum(f.stat().st_size for f in extra_files)
+    txt = path.read_text(encoding="utf-8")
+    est = len(txt.encode("utf-8")) + css + imgs
+    txt = txt.replace("{{WEIGHT}}", human(est))
+    path.write_text(txt, encoding="utf-8")
+
+
+def post_list_html(posts, root):
+    rows = []
+    for p in posts:
+        en = f'<span class="en">{html.escape(p["title_en"])}</span>' if p["title_en"] else ""
+        rows.append(
+            f'<li><a href="{root}p/{p["slug"]}/index.html"><time>{p["date"].replace("-", ".")}</time>'
+            f'<span class="t">{html.escape(p["title"])}</span>{en}</a></li>'
+        )
+    return '<ol class="list">' + "\n".join(rows) + "</ol>"
+
+
+def base(title, body, root):
+    return tpl("base.html").substitute(
+        root=root,
+        title=html.escape(title),
+        site_title=SITE_TITLE,
+        site_title_en=SITE_TITLE_EN,
+        desc=SITE_DESC,
+        body=body,
+        author=AUTHOR,
+    )
+
+
+def read_stickers():
+    f = ROOT / "stickers.txt"
+    out = []
+    if not f.exists():
+        return out
+    for line in f.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        cols = [c.strip() for c in line.split("|")]
+        while len(cols) < 4:
+            cols.append("")
+        code, work, work_en, target = cols[:4]
+        out.append({"code": code, "work": work, "work_en": work_en, "target": target})
+    return out
+
+
+def build():
+    if OUT.exists():
+        # 디더링 결과는 재사용하려고 이미지만 남기고 HTML은 다시 만든다
+        for p in OUT.rglob("*.html"):
+            p.unlink()
+    OUT.mkdir(exist_ok=True)
+    shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+
+    posts = [parse_post(d) for d in sorted(POSTS.iterdir()) if (d / "index.md").exists()]
+    posts = [p for p in posts if not p["draft"]]
+    posts.sort(key=lambda p: p["date"], reverse=True)
+
+    # 글 페이지
+    for p in posts:
+        out_dir = OUT / "p" / p["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        sizes = {}
+        ko = render_body(p["body_ko"], p, out_dir, sizes)
+        en = render_body(p["body_en"], p, out_dir, sizes) if p["body_en"] else ""
+        lang_switch = (
+            '<nav class="lang"><a href="#ko">한국어</a> / <a href="#en">English</a></nav>'
+            if en else ""
+        )
+        en_block = f'<div class="body" id="en" lang="en">{en}</div>' if en else ""
+        tags = " ".join(f"<span>{html.escape(t)}</span>" for t in p["tags"])
+        title_en = f'<p class="title-en">{html.escape(p["title_en"])}</p>' if p["title_en"] else ""
+        body = tpl("post.html").substitute(
+            title=html.escape(p["title"]),
+            title_en=title_en,
+            date=p["date"].replace("-", "."),
+            tags=tags,
+            lang_switch=lang_switch,
+            ko=ko,
+            en_block=en_block,
+        )
+        f = out_dir / "index.html"
+        f.write_text(base(p["title"], body, "../../"), encoding="utf-8")
+        page_weight_fill(f, list(sizes))
+
+    # 첫 페이지
+    body = tpl("index.html").substitute(
+        desc=SITE_DESC, desc_en=SITE_DESC_EN, list=post_list_html(posts, "")
+    )
+    f = OUT / "index.html"
+    f.write_text(base(SITE_TITLE, body, ""), encoding="utf-8")
+    page_weight_fill(f, [])
+
+    # NFC 스티커 입구: /n/<code>/
+    by_slug = {p["slug"]: p for p in posts}
+    for s in read_stickers():
+        d = OUT / "n" / s["code"]
+        d.mkdir(parents=True, exist_ok=True)
+        target = by_slug.get(s["target"])
+        if target:
+            lead = (
+                f'<p class="next">이어지는 글 → <a href="../../p/{target["slug"]}/index.html">'
+                f'{html.escape(target["title"])}</a></p>'
+            )
+        else:
+            lead = ""
+        work_en = f' <span class="en">{html.escape(s["work_en"])}</span>' if s["work_en"] else ""
+        body = tpl("sticker.html").substitute(
+            work=html.escape(s["work"]),
+            work_en=work_en,
+            code=html.escape(s["code"]),
+            lead=lead,
+            list=post_list_html(posts, "../../"),
+        )
+        f = d / "index.html"
+        f.write_text(base(s["work"], body, "../../"), encoding="utf-8")
+        page_weight_fill(f, [])
+
+    # RSS
+    items = "\n".join(
+        f"<item><title>{html.escape(p['title'])}</title>"
+        f"<link>{SITE_URL}/p/{p['slug']}/</link><guid>{SITE_URL}/p/{p['slug']}/</guid>"
+        f"<pubDate>{p['date']}</pubDate></item>"
+        for p in posts
+    )
+    (OUT / "rss.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+        f"<title>{SITE_TITLE}</title><link>{SITE_URL}</link>"
+        f"<description>{SITE_DESC}</description>{items}</channel></rss>",
+        encoding="utf-8",
+    )
+    print(f"완료: 글 {len(posts)}개, 스티커 입구 {len(read_stickers())}개 → {OUT}")
+
+
+if __name__ == "__main__":
+    build()

@@ -1,0 +1,10 @@
+<section class="sticker">
+  <p class="arrived">이 페이지는 〈$work〉$work_en에 붙은 태그에서 열렸습니다.</p>
+  <p class="read">tag <span>$code</span> · 읽힌 시각 <span id="t">—</span></p>
+  $lead
+</section>
+$list
+<script>
+(function(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
+document.getElementById("t").textContent=d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());})();
+</script>
