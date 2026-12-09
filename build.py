@@ -148,7 +148,8 @@ def excerpt(md, n=40):
         line = re.sub(r"\\(.)", r"\1", line).rstrip()
         line = re.sub(r"<(https?://[^>]+)>", r"\1", line)
         return line if len(line) <= n else line[:n].rstrip() + "…"
-    return ""
+    imgs = len(re.findall(r"!\[", md))
+    return f"이미지 {imgs}장" if imgs else ""
 
 
 def label(p):
