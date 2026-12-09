@@ -33,10 +33,10 @@ POSTS = ROOT / "posts"
 OUT = ROOT / "site"
 
 # ── 설정 ────────────────────────────────────────────
-SITE_TITLE = "제목 미정"
-SITE_TITLE_EN = "Untitled"
-SITE_DESC = "장치, 사진, 데이터, 인프라스트럭처에 관한 비정기 기록"
-SITE_DESC_EN = "Irregular notes on devices, photography, data and infrastructure"
+SITE_TITLE = "사진술"
+SITE_TITLE_EN = "Sajinsul"
+SITE_DESC = "빛, 물질, 장치, 지지체, 데이터, 인프라스트럭처에 관한 비정기 기록"
+SITE_DESC_EN = "Irregular notes on light, matter, devices, supports, data, and infrastructure"
 AUTHOR = "김익현 Ikhyun Gim"
 # 영어 켜기: False면 토글이 숨고 한국어로만 보임. 번역이 준비되면 True로.
 ENGLISH = False
