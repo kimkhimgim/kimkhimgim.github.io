@@ -79,7 +79,7 @@ article:has(#en:target) #en { display: block; }
 /* 디더링 이미지 */
 /* 휴대폰: 화면 끝까지 / 모니터: 글보다 넓게 */
 figure { margin: 2rem calc(-1 * var(--pad)); }
-figure img { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+figure img { display: block; width: auto; max-width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
 figcaption { padding: .5rem var(--pad) 0; font-size: 13px; line-height: 1.6; }
 figcaption .cap { display: block; }
 figcaption .weight { display: block; font-family: var(--mono); font-size: 11px; color: var(--dim); }

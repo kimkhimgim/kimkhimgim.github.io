@@ -26,7 +26,7 @@ from string import Template
 
 import markdown
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).parent
 POSTS = ROOT / "posts"
@@ -41,6 +41,7 @@ AUTHOR = "김익현 Ikhyun Gim"
 SITE_URL = "https://kimkhimgim.github.io"  # 개인 도메인으로 옮기면 바꾸기 (RSS용)
 
 MAX_WIDTH = 960           # 디더링 이미지 최대 가로 픽셀
+MAX_HEIGHT = 960          # 세로 사진이 너무 길어지지 않게 최대 세로 픽셀
 DITHER = "atkinson"       # "atkinson" 또는 "floyd"
 # 이미지 두 색. 검은 인화지 위에 맺힌 점.
 INK = (231, 228, 220)     # 점(밝은 부분)
@@ -88,10 +89,11 @@ def atkinson(gray):
 
 
 def dither(src: Path, dst: Path):
-    im = Image.open(src)
+    im = ImageOps.exif_transpose(Image.open(src))  # 휴대폰 사진 회전 정보 반영
     im = im.convert("L")
-    if im.width > MAX_WIDTH:
-        im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
+    scale = min(MAX_WIDTH / im.width, MAX_HEIGHT / im.height, 1)
+    if scale < 1:
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
     if DITHER == "floyd":
         bits = np.array(im.convert("1", dither=Image.FLOYDSTEINBERG)) > 0
     else:
@@ -147,7 +149,8 @@ def render_body(md_text, post, out_dir: Path, sizes: dict):
             return m.group(0)
         stem = Path(src).stem
         dst = out_dir / f"{stem}.png"
-        want_w = min(MAX_WIDTH, Image.open(src_path).width)
+        _src = ImageOps.exif_transpose(Image.open(src_path))
+        want_w = round(_src.width * min(MAX_WIDTH / _src.width, MAX_HEIGHT / _src.height, 1))
         if (not dst.exists() or dst.stat().st_mtime < src_path.stat().st_mtime
                 or Image.open(dst).width != want_w):
             w, h = dither(src_path, dst)

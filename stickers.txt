@@ -4,4 +4,4 @@
 # 스티커를 잠근 뒤에도 '이어질 글'은 여기서 언제든 바꿀 수 있습니다.
 
 cave  | 동굴 | Cave | sample
-paper | 검은 인화지 | Black Photographic Paper |
+paper | 포토그래픽 페이퍼 | Photographic Paper |
