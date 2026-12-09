@@ -1,10 +1,13 @@
 <section class="sticker">
+  $message
   <p class="arrived"><span class="ko">이 페이지는 〈$work〉에 붙은 태그에서 열렸습니다.</span><span class="en" lang="en">This page was opened from the tag on 〈$work_en〉.</span></p>
-  <p class="read">tag <span>$code</span> · <span class="ko">읽힌 시각</span><span class="en" lang="en">read at</span> <span id="t">—</span></p>
+  <p class="read">tag <span>$code</span> · <span class="ko">읽힌 시각</span><span class="en" lang="en">read at</span> <span id="t">—</span> <span id="tz"></span> · <span class="ko">이 화면</span><span class="en" lang="en">this screen</span> <span id="px">—</span></p>
   $lead
 </section>
 $list
 <script>
 (function(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
-document.getElementById("t").textContent=d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());})();
+document.getElementById("t").textContent=d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+try{document.getElementById("tz").textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+var r=window.devicePixelRatio||1;document.getElementById("px").textContent=Math.round(screen.width*r)+"×"+Math.round(screen.height*r);})();
 </script>

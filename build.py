@@ -306,10 +306,11 @@ def read_stickers():
         if not line or line.startswith("#"):
             continue
         cols = [c.strip() for c in line.split("|")]
-        while len(cols) < 4:
+        while len(cols) < 5:
             cols.append("")
-        code, work, work_en, target = cols[:4]
-        out.append({"code": code, "work": work, "work_en": work_en, "target": target})
+        code, work, work_en, target, message = cols[:5]
+        out.append({"code": code, "work": work, "work_en": work_en,
+                    "target": target, "message": message})
     return out
 
 
@@ -389,7 +390,10 @@ def build():
             )
         else:
             lead = ""
+        message = (f'<p class="message">{html.escape(s["message"])}</p>'
+                   if s["message"] else "")
         body = tpl("sticker.html").substitute(
+            message=message,
             work=html.escape(s["work"]),
             work_en=html.escape(s["work_en"] or s["work"]),
             code=html.escape(s["code"]),
