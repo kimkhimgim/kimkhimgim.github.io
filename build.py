@@ -129,13 +129,29 @@ def parse_post(folder: Path):
         "folder": folder,
         "slug": slug,
         "date": date,
-        "title": meta.get("title", slug),
+        "title": meta.get("title", ""),
+        "excerpt": excerpt(body_ko),
         "title_en": meta.get("title_en", ""),
         "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
         "draft": meta.get("draft", "").lower() in ("true", "yes", "1"),
         "body_ko": body_ko,
         "body_en": body_en,
     }
+
+
+def excerpt(md, n=40):
+    """제목 없는 글: 첫 줄 앞부분을 목록 제목으로 쓴다."""
+    for line in md.splitlines():
+        line = line.strip()
+        if not line or line.startswith("!["):
+            continue
+        line = re.sub(r"\\(.)", r"\1", line).rstrip()
+        return line if len(line) <= n else line[:n].rstrip() + "…"
+    return ""
+
+
+def label(p):
+    return p["title"] or p["excerpt"]
 
 
 IMG_RE = re.compile(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>')
@@ -196,7 +212,10 @@ def bi(ko, en):
 def post_list_html(posts, root):
     rows = []
     for p in posts:
-        t = bi(html.escape(p["title"]), html.escape(p["title_en"]))
+        if p["title"]:
+            t = bi(html.escape(p["title"]), html.escape(p["title_en"]))
+        else:
+            t = f'<span class="excerpt">{html.escape(p["excerpt"])}</span>'
         rows.append(
             f'<li><a href="{root}p/{p["slug"]}/index.html"><time>{p["date"].replace("-", ".")}</time>'
             f'<span class="t">{t}</span></a></li>'
@@ -282,13 +301,14 @@ def build():
             )
         tags = " ".join(f"<span>{html.escape(t)}</span>" for t in p["tags"])
         body = tpl("post.html").substitute(
-            title=bi(html.escape(p["title"]), html.escape(p["title_en"])),
+            heading=(f'<h1>{bi(html.escape(p["title"]), html.escape(p["title_en"]))}</h1>'
+                     if p["title"] else ""),
             date=p["date"].replace("-", "."),
             tags=tags,
             bodies=bodies,
         )
         f = out_dir / "index.html"
-        f.write_text(base(p["title"], body, "../../"), encoding="utf-8")
+        f.write_text(base(label(p), body, "../../"), encoding="utf-8")
         page_weight_fill(f, list(sizes))
 
     # 첫 페이지
@@ -306,7 +326,8 @@ def build():
         d.mkdir(parents=True, exist_ok=True)
         target = by_slug.get(s["target"])
         if target:
-            t = bi(html.escape(target["title"]), html.escape(target["title_en"]))
+            t = (bi(html.escape(target["title"]), html.escape(target["title_en"]))
+                 if target["title"] else html.escape(target["excerpt"]))
             lead = (
                 f'<p class="next">{bi("이어지는 글", "Continue")} → '
                 f'<a href="../../p/{target["slug"]}/index.html">{t}</a></p>'
@@ -326,7 +347,7 @@ def build():
 
     # RSS
     items = "\n".join(
-        f"<item><title>{html.escape(p['title'])}</title>"
+        f"<item><title>{html.escape(label(p))}</title>"
         f"<link>{SITE_URL}/p/{p['slug']}/</link><guid>{SITE_URL}/p/{p['slug']}/</guid>"
         f"<pubDate>{p['date']}</pubDate></item>"
         for p in posts

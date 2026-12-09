@@ -3,6 +3,7 @@ title: 형식 확인용 예시 글
 title_en: Sample post for checking the format
 date: 2026-12-05
 tags: 장치, 형식
+draft: true
 ---
 
 이 글은 페이지 형식을 확인하기 위한 예시입니다. 실제 글로 바꾸면 이 자리에 문단이 들어갑니다. 문단은 빈 줄 하나로 나뉩니다.
