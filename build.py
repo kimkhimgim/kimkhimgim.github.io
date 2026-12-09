@@ -18,6 +18,7 @@
     pip install pillow numpy markdown
 """
 
+import hashlib
 import html
 import os
 import re
@@ -282,8 +283,24 @@ LANG_FOOT = (
 )
 
 
+# 휴대폰 브라우저가 예전 스타일·스크립트를 붙들고 있지 않도록
+# 파일 내용이 바뀌면 주소 끝의 ?v= 값도 바뀌게 한다.
+ASSETS = ("style.css", "dither.js", "voids.js")
+
+
+def asset_version(name):
+    data = (ROOT / "static" / name).read_bytes()
+    return hashlib.sha1(data).hexdigest()[:8]
+
+
+def versioned(page):
+    for name in ASSETS:
+        page = page.replace(f'{name}"', f'{name}?v={asset_version(name)}"')
+    return page
+
+
 def base(title, body, root):
-    return tpl("base.html").substitute(
+    return versioned(tpl("base.html").substitute(
         root=root,
         title=html.escape(title),
         site_title=SITE_TITLE,
@@ -294,7 +311,7 @@ def base(title, body, root):
         lang_head=LANG_HEAD if ENGLISH else "",
         toggle=LANG_TOGGLE if ENGLISH else "",
         lang_foot=LANG_FOOT if ENGLISH else "",
-    )
+    ))
 
 
 def read_stickers():
