@@ -10,6 +10,7 @@
     posts/<YYYY-MM-DD-slug>/*.jpg      그 글에 쓰는 사진 (원본)
     stickers.txt                       NFC 스티커별 입구 설정
     static/style.css                   스타일
+    static/voids.js                    태그 페이지의 검은 자리 (꺼진 소자)
     templates/*.html                   틀
     site/                              결과물 (이 폴더를 그대로 서버에 올림)
 
@@ -322,6 +323,7 @@ def build():
     OUT.mkdir(exist_ok=True)
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "dither.js", OUT / "dither.js")
+    shutil.copy(ROOT / "static" / "voids.js", OUT / "voids.js")
 
     posts = [parse_post(d) for d in sorted(POSTS.iterdir()) if (d / "index.md").exists()]
     posts = [p for p in posts if not p["draft"]]

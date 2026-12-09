@@ -112,3 +112,6 @@ figcaption .weight { display: block; font-family: var(--mono); font-size: 11px; 
 .list a { align-items: baseline; padding: .7rem 0; }
 .list .t { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .list .t > span { white-space: nowrap; }
+
+/* 태그 페이지: 화면에 고정된 검은 자리 (필름 입자 + 화소, 꺼진 소자) */
+.voids { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; pointer-events: none; z-index: 10; }
