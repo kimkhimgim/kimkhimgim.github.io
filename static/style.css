@@ -41,6 +41,7 @@ html[data-lang="en"] .ko { display: none; }
 
 header.site { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--mono); font-size: 13px; letter-spacing: .02em; padding-bottom: 1rem; border-bottom: 1px dotted var(--line); }
 header.site a { text-decoration: none; }
+header.site .home { font-size: 16px; }
 .lang-toggle { display: flex; gap: .35em; color: var(--dim); }
 .lang-toggle button { font: inherit; color: var(--dim); background: none; border: 0; padding: .4em .2em; margin: -.4em 0; cursor: pointer; }
 html[data-lang="ko"] [data-set="ko"], html[data-lang="en"] [data-set="en"] { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
