@@ -3,7 +3,7 @@
    완전한 검정(0,0,0) = 소자가 꺼진 자리. 그 위에 보는 사람이 비친다.
    스크롤하면 검은 자리마다 제 속도로 따라 흘러서, 가려졌던 글이 드러나고 다른 곳이 가려진다.
    누르거나 글을 고르는 데는 방해하지 않는다.
-   글이 읽히도록 덮는 면적은 화면의 약 6~9%로 제한한다. */
+   글이 읽히도록 덮는 면적은 화면의 약 10% 안팎. */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var W = window.innerWidth, H = Math.max(window.innerHeight, screen.height || 0);
@@ -22,7 +22,6 @@
     layers.push(cur);
   }
   function add(el) { el.setAttribute("fill", "#000"); cur.a.appendChild(el); }
-  var budget = W * H * rnd(0.06, 0.09), used = 0;
 
   // 필름 입자: 가장자리가 들쭉날쭉한 덩어리. 작은 것 여럿, 큰 것 몇 개.
   function grain(r) {
@@ -38,7 +37,7 @@
     return Math.PI * r * r * 0.7;
   }
   // 화소: 격자에 맞춘 정사각형이 이웃으로 번져 나간 무리.
-  var g = Math.max(6, Math.round(W / 48));
+  var g = Math.max(10, Math.round(W / 26));
   function pixels(cells) {
     layer();
     var x = Math.floor(rnd(0, W / g)), y = Math.floor(rnd(0, H / g)), seen = {}, n = 0;
@@ -57,12 +56,15 @@
     return n * g * g;
   }
 
-  var big = 1 + Math.floor(Math.random() * 2);
-  for (var i = 0; i < big; i++) used += grain(rnd(W * 0.05, W * 0.11));
-  var clusters = 2 + Math.floor(Math.random() * 3);
-  for (i = 0; i < clusters && used < budget; i++) used += pixels(4 + Math.floor(Math.random() * 14));
-  var guard = 0;
-  while (used < budget && guard++ < 400) used += grain(rnd(1.5, W * 0.025));
+  // 크기 기준: 지름이 화면 폭의 약 1/4. 작은 것 몇 개, 기준 크기 두세 개, 큰 것은 가끔 하나.
+  var i;
+  var small = 3 + Math.floor(Math.random() * 3);            // 3~5개, 기준의 절반 이하
+  for (i = 0; i < small; i++) grain(W * rnd(0.035, 0.06));
+  var mid = 2 + Math.floor(Math.random() * 2);              // 2~3개, 기준 크기
+  for (i = 0; i < mid; i++) grain(W * rnd(0.10, 0.14));
+  if (Math.random() < 0.5) grain(W * rnd(0.19, 0.25));     // 절반 확률로 큰 것 하나
+  var clusters = 1 + Math.floor(Math.random() * 2);         // 화소 무리 1~2개
+  for (i = 0; i < clusters; i++) pixels(5 + Math.floor(Math.random() * 8));
   for (i = 0; i < layers.length; i++) {
     var b = layers[i].a.cloneNode(true);
     b.setAttribute("transform", "translate(0," + H + ")");
