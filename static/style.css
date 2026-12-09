@@ -95,3 +95,18 @@ figcaption .weight { display: block; font-family: var(--mono); font-size: 11px; 
 
 /* 제목 없는 글: 첫 줄로 목록에 */
 .list .excerpt { color: var(--ink); }
+.sticker + .list, .sticker .list { margin-top: .5rem; }
+.sec { margin: 2.5rem 0 0; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+
+/* 연도별 목록 */
+.years { display: flex; flex-wrap: wrap; gap: .4em 1.1em; margin: 0 0 1rem; font-family: var(--mono); font-size: 13px; }
+.years a { color: var(--dim); text-decoration: none; padding: .3em 0; }
+.years a:hover, .years a:active { color: var(--ink); }
+.year { scroll-margin-top: 1rem; }
+.year h2 { margin: 2.5rem 0 .25rem; font: 600 13px/1 var(--mono); color: var(--ink); letter-spacing: .04em; }
+.year .list a { grid-template-columns: 3.5em 1fr; }
+
+/* 목록: 글 하나 = 한 줄. 길면 화면 끝에서 말줄임 */
+.list a { align-items: baseline; padding: .7rem 0; }
+.list .t { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.list .t > span { white-space: nowrap; }

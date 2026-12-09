@@ -151,8 +151,8 @@ def parse_post(folder: Path):
     }
 
 
-def excerpt(md, n=40):
-    """제목 없는 글: 첫 줄 앞부분을 목록 제목으로 쓴다."""
+def excerpt(md, n=90):
+    """제목 없는 글: 첫 줄을 목록 제목으로 쓴다. 화면 폭에 맞춘 자르기는 CSS가 한다."""
     for line in md.splitlines():
         line = line.strip()
         if not line or line.startswith("!["):
@@ -172,6 +172,8 @@ IMG_RE = re.compile(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>')
 
 
 def render_body(md_text, post, out_dir: Path, sizes: dict):
+    # 마크다운은 '\<'를 이스케이프로 처리하지 않아 '\'가 그대로 보인다 → 미리 '&lt;'로
+    md_text = md_text.replace("\\<", "&lt;")
     raw = markdown.markdown(md_text, extensions=["extra", "sane_lists"])
 
     def repl(m):
@@ -230,7 +232,24 @@ def bi(ko, en):
     return f'<span class="ko">{ko}</span><span class="en" lang="en">{en}</span>'
 
 
-def post_list_html(posts, root):
+def post_list_by_year(posts, root):
+    """연도별로 묶은 목록 + 위쪽 연도 바로가기."""
+    years = []
+    for p in posts:
+        y = p["date"][:4]
+        if not years or years[-1][0] != y:
+            years.append((y, []))
+        years[-1][1].append(p)
+    nav = '<nav class="years">' + " ".join(
+        f'<a href="#y{y}">{y}</a>' for y, _ in years) + "</nav>"
+    body = "".join(
+        f'<section class="year" id="y{y}"><h2>{y}</h2>'
+        + post_list_html(ps, root, short=True) + "</section>"
+        for y, ps in years)
+    return nav + body
+
+
+def post_list_html(posts, root, short=False):
     rows = []
     for p in posts:
         if p["title"]:
@@ -238,7 +257,8 @@ def post_list_html(posts, root):
         else:
             t = f'<span class="excerpt">{html.escape(p["excerpt"])}</span>'
         rows.append(
-            f'<li><a href="{root}p/{p["slug"]}/index.html"><time>{p["date"].replace("-", ".")}</time>'
+            f'<li><a href="{root}p/{p["slug"]}/index.html">'
+            f'<time>{(p["date"][5:] if short else p["date"]).replace("-", ".")}</time>'
             f'<span class="t">{t}</span></a></li>'
         )
     return '<ol class="list">' + "\n".join(rows) + "</ol>"
@@ -335,7 +355,7 @@ def build():
 
     # 첫 페이지
     body = tpl("index.html").substitute(
-        desc=bi(SITE_DESC, SITE_DESC_EN), list=post_list_html(posts, "")
+        desc=bi(SITE_DESC, SITE_DESC_EN), list=post_list_by_year(posts, "")
     )
     f = OUT / "index.html"
     f.write_text(base(SITE_TITLE, body, ""), encoding="utf-8")
@@ -347,7 +367,20 @@ def build():
         d = OUT / "n" / s["code"]
         d.mkdir(parents=True, exist_ok=True)
         target = by_slug.get(s["target"])
-        if target:
+        words = []
+        if s["target"].startswith("단어:"):
+            words = [w.strip() for w in s["target"][3:].split(",") if w.strip()]
+        if words:
+            # 단어가 어절 첫머리에 올 때만 (예: '일종이다'의 '종이'는 제외)
+            pat = re.compile("|".join(f"(?<![가-힣]){re.escape(w)}" for w in words))
+            hits = [p for p in posts if pat.search(p["body_ko"] + " " + p["title"])]
+            lead = (
+                f'<p class="next">{bi("이어지는 글", "Continue")} · '
+                f'{html.escape(", ".join(words))}</p>'
+                + post_list_html(hits, "../../")
+                + f'<p class="sec">{bi("모든 글", "All posts")}</p>'
+            )
+        elif target:
             t = (bi(html.escape(target["title"]), html.escape(target["title_en"]))
                  if target["title"] else html.escape(target["excerpt"]))
             lead = (
@@ -361,7 +394,7 @@ def build():
             work_en=html.escape(s["work_en"] or s["work"]),
             code=html.escape(s["code"]),
             lead=lead,
-            list=post_list_html(posts, "../../"),
+            list=post_list_by_year(posts, "../../"),
         )
         f = d / "index.html"
         f.write_text(base(s["work"], body, "../../"), encoding="utf-8")
