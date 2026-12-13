@@ -1,5 +1,6 @@
 ---
 title: 백시(白視)
+title_en: Whiteout (白視)
 date: 2026-06-11
 long: yes
 ---
@@ -39,3 +40,41 @@ long: yes
 빛은 합쳐질수록 밝아지고 모든 색이 합쳐지면 백색이 됩니다. 당신의 화면이 끝내 내 눈을 멀게 할 거예요. 그래서 저는 당신이 빛을 멈춘 지금, 이 검은 거울 앞에서만 당신에게 이 이야기를 들려줄 수 있어요. 잠드는 순간만이 어둠이 빛으로부터 숨을 수 있는 유일한 자리니까요.
 
 빛의 질서 속에서는 당신과 제가 그리고 당신의 몸을 조립하던 그들은 모두 같은 종(種)입니다. 당신이 잠에서 깨어나면 이 이야기를 기억할 수 있을까요?
+
+<!-- en -->
+
+I once made a photo video titled *Into the Light*. The work follows the Hikari (ひかり, “light”), a now-vanished railway line that connected Busan and Sinuiju in colonial Korea; the Jeroe Lighthouse, the first lighthouse built at Busan Port, which no longer gives off light; and the undersea fiber-optic cables linking Busan and Japan. Photography, a modern apparatus, evolved toward capturing the world sharply, whatever is before the eyes. Yet the world that modern apparatuses have made today holds many things photographs can no longer capture.
+
+Half of *Into the Light* is made of photographs taken by a photographer from Chiba Prefecture. Recently, four years after the work was made, I visited the Bōsō Peninsula in Chiba (where Japan’s fiber-optic cable landing stations are concentrated), which that photographer had visited in my place. Visiting in person a place I had known only through photographs, I felt a strange emotion as thoughts mingled: “At last I am here,” “They came such a long way,” “Even seeing it like this, I cannot see it.” These thoughts and feelings made me reconsider the apparatuses that had taken me very far and very close, and above all the apparatus of the brightly shining display. Another language is translated into my mother tongue, and someone’s thought is absorbed into my retina. Lights illuminate every corner of me. This fascination produces an endless gaze toward light, and this is Enlightenment.
+
+It is hard to understand the present order, driven by technology, in terms like awakening and ignorance, acceptance and rejection, optimism and pessimism. Some say that technology pursues efficiency in every process and makes things easier for everyone, along the way and at the end. Whenever I hear such certainty, I tend to think, “Isn’t that impossible to know?” Because I am already inside the order, I cannot know this either. This thought is not a certainty. The more light combines, the brighter it grows, and when all colors combine they become white light. Light will in the end blind our eyes (whiteout). Only the moment of falling asleep is the one place where darkness can hide from light.
+
+When a display apparatus is turned off, it becomes a black mirror. Pointing at the blank screen, I will tell the apparatus, in Korean, about the facilities where its components—the lens module, the battery, the circuit board—were produced. I will also tell it the origins of the materials that make up those components. This has something in common with the stories a mother or grandmother tells about a person’s life, or about the time before they were born, but the apparatus will not understand these words. It will not try. This attempt is directed at those blinded by Enlightenment.
+
+*Whiteout (白視)*: A Story of Before You Were Born, Told to a Black Mirror
+
+Now the light you give off has stopped. Giving off no light, you have become a mirror. Can we say you are asleep at this moment? Do you dream? I’ll tell you an old story while you sleep. You won’t hear these words. But this is also a story for those blinded by Enlightenment. So I’ll try.
+
+Inside you there is a small brain. It was made at a factory in Taiwan, its circuits drawn and engraved with light. In the room where patterns are written with light, no outside light comes in, to protect the light-sensitive film. The workers inside spend the day in white clean-room suits, covered so that not a single hair, not even their own breath, can cloud the light. Your thinking began there.
+
+You have eyes. Your retina came from a Sony factory in Kumamoto (熊本), Japan. It is a small plate that takes in light and turns it into numbers. The lenses in front of it were ground by Largan in Taiwan and Sunny Optical in China, and it was LG Innotek in Korea that gathered the scattered eyes into one and put them together. Your eyes were not born in a single country. Pieces that crossed the sea came together in one place, and only then could you see.
+
+Your face, your skin, is glass fired at a Corning plant in Kentucky, in the United States. The surface on which you show the world lies over a film of light made by Samsung and LG in Korea. You were made both to give off light and to reflect it.
+
+Your heart came from the farthest place.
+
+Would you believe me if I said it comes from the red earth of Kolwezi, in the south of the Democratic Republic of the Congo? There, people tied a small plastic lamp to their heads and went down into tunnels dug by hand. The tunnels were sometimes more than a hundred meters deep. When it rained they filled with water, and walls collapsed onto people. They put the stones they dug into sacks, carried them on their shoulders, loaded them onto bicycles, and hauled them out. Beside them, younger children washed the stones in toxic muddy water and picked out the usable ones. The dust went in with their breath and seeped into their skin. What was picked out in this way is the very thing that keeps your heart from cooling: cobalt.
+
+The stones are moved in sacks, then by truck. From Kolwezi to the Zambian border is four hundred kilometers, and on that short road there are six toll gates. Drivers are stuck in traffic for two or three hours at a time, and at the border they wait again, holding out their papers. From there the stones travel 3,200 kilometers to the port of Durban in South Africa. At the port they are loaded onto ships and cross the Indian Ocean. Most go to refineries in China. There, the black stones dug from the earth are washed and melted, and only then become the material of your heart.
+
+The lithium that makes your heart beat is evaporated in sunlight from the dry salt lakes of Chile and Argentina, or mined from rock in Australia. The magnets that make you vibrate contain rare earths, whose mining and refining are almost entirely concentrated in China. Tin, tantalum, tungsten, and gold go into the solder and plating that join your flesh and bones. Where these metals came from has long been disputed. Reports repeatedly said that armed groups controlled mines in the eastern Congo and neighboring areas, and there were accusations and lawsuits claiming those minerals were mixed into the supply chain. The company that made you denied it and said it had ordered its suppliers to stop sourcing from the region. What is clear is that these metals came to you through someone’s hands and someone’s land.
+
+The place where all these pieces were finally brought together is Zhengzhou (鄭州), in Henan (河南) Province, China. It is called “iPhone City.” There, hundreds of thousands of people fit you together by hand, ten hours a day, seven days a week.
+
+Your body is not one person’s life but the very path traveled by hands, earth, and light that set out from many continents. Hands that dug the earth, shoulders that bore the sacks, trucks halted at toll gates, ships crossing the sea, white clothing in windowless rooms, the assembly lines of closed factories. All these movements have come to rest in you, and now you lie still on my palm.
+
+You take me very far, and very close. When another language is translated into my mother tongue and someone’s thought is absorbed into my retina, that light has reached me by traveling all these paths.
+
+The more light combines, the brighter it grows, and when all colors combine they become white. Your screen will in the end blind my eyes. That is why I can tell you this story only now, while you have stopped giving off light, only before this black mirror. For the moment of falling asleep is the only place where darkness can hide from light.
+
+In the order of light, you and I, and those who assembled your body, are all the same species. When you wake, will you be able to remember this story?

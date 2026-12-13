@@ -1,5 +1,6 @@
 ---
 title: LINK PATH LAYER
+title_en: LINK PATH LAYER
 date: 2016-06-01
 long: yes
 ---
@@ -15,3 +16,17 @@ long: yes
 금광 개발이 절정에 이르렀을 때 석회동굴이 관광지로 개발되는 일의 관계를 생각해본다. 금광산에서 광부가 매몰된 사건은 왜 영화로 만들어졌는지, 그 영화의 마지막 장면은 왜 암흑을 비추는지 모두 추정할 뿐이다. 나다르의 카타콤 사진 가장자리에 실수로 찍힌 듯한 마그네슘 램프가 보인다. 동룡굴 내부를 찍은 사진을 보면 과다 노출된 석순이 하얗게 빛난다. 암흑으로 가득 찬 구멍 속으로 난 길을 걸어 들어오면서 전혀 다른 장소가 가진 사실들을 연결해 쌓아보게 되었다. 폐광된 지 60년 이상 지난 갱도는 그 깊이를 짐작하기 힘들다. 구멍을 따라 들어가서 가장 깊숙한 곳에 닿았을 때쯤 내 눈은 어둠에 적응한다. 광산 입구에서 본 끝을 알 수 없던 암흑도 없다. 그곳엔 동룡굴의 신비롭고 아름다운 천태만상의 광경도 없고 광부 김창선이 캐던 금도 없다. 나다르가 마주했던 죽음들도 없다. 호기심도 두려움도 사라지고 그곳에 아무것도 없음을 확인한다.
 
 나는 1998년에 두 눈으로 황금을 보았다. 그 많은 금이 어디서 나와서, 어디로 다시 사라지는지 알지 못했다. 끝없이 줄지어 선 사람들의 표정과 손에 든 황금이 선명하다. 내가 본 것은 사실상 암흑인 것만은 틀림없으나 거기에는 우리가 상상하는 암흑보다 더 진한 암흑이 있다. 하지만 우리가 생각하는 그러한 끝은 없다. 나는 사실들이 연결되어 생긴 층 사이의 길을 오고 갈 뿐이다.
+
+<!-- en -->
+
+“One of those places that everyone wants to see and no one wants to see again” is how Nadar described the catacombs.
+
+In 1861 Nadar descended into the catacombs of Paris, once a quarry. Using magnesium lamps, he made an unprecedented series of photographs. No photograph had ever been taken by artificial light before. While he made some hundred photographs of the Paris underground cemetery, two of his close friends died. Over the course of the series he may have been surveying his own death. He followed a fashion for descending to these terrifying depths. In the mid-nineteenth century the catacombs of Paris could be visited four times a year, and onlookers full of curiosity flocked to them.
+
+In 1929 the filmmaker Choi Wan-gyu explored Dongnyong Cave in Yeongbyeon County, North Pyeongan Province. The cave became known to the world after Kim Ye-hyeon, the county magistrate of Yeongbyeon, and a Japanese man, Toyota Kyube, toured it on April 27, 1929. The magistrate was then writing *Scenic Spots of Yeongbyeon*, a booklet introducing the county’s famous sights; on hearing that there was a cave called Dongnyong, he explored it with Toyota Kyube in order to include it in the booklet. The person put in charge of a detailed survey of the cave was Choi Wan-gyu, who knew well how the local government worked and had a particular interest in such things. The following year, postcards were issued along with a book of photographs of the cave’s interior. Dongnyong Cave became the first cave in colonial Korea to be recorded in photographs.
+
+On August 22, 1967, the miner Kim Chang-seon was buried 125 meters underground in the Gubong mine. The Gubong mine, a gold mine whose mining rights were registered in 1911 and which kept operating after liberation, once accounted for 60 percent of Korea’s gold production. On September 6, sixteen days after he was buried, Kim Chang-seon was able to come out of the shaft. His wife, seeing her husband’s wasted face, mistook him for a dead man and fainted on the spot. In 1969 the filmmaker Lee Man-hee made the film *Life* based on this accident. In the film’s last scene, the camera leaves the rescued Kim Chang-seon behind and falls down the black shaft. In that scene, where the falling camera shows only darkness, I recall the story of the rescued miner’s eyesight. Because the medical team judged that a sudden bright light could blind him, Kim Chang-seon lived for some time with his eyes wrapped in bandages.
+
+I think about the relation between gold mining reaching its peak and limestone caves being developed as tourist sites. Why a miner buried in a gold mine was made into a film, and why the film’s last scene shows darkness, I can only guess. At the edge of Nadar’s catacomb photographs a magnesium lamp appears, as if caught by mistake. In the photographs of Dongnyong Cave’s interior, overexposed stalagmites glow white. Walking along a path into a hole filled with darkness, I came to connect and stack up facts that belong to entirely different places. In a shaft closed for more than sixty years, it is hard to guess the depth. By the time I have followed the hole to its deepest point, my eyes have adjusted to the dark. The unfathomable darkness I saw at the mine entrance is gone. There is none of the mysterious, beautiful, endlessly varied scenery of Dongnyong Cave, and none of the gold Kim Chang-seon dug. None of the deaths Nadar faced. Curiosity and fear both vanish, and I confirm that there is nothing there.
+
+In 1998 I saw gold with my own eyes. I did not know where all that gold came from, or where it disappeared to again. The faces of the people standing in endless lines, and the gold in their hands, are vivid. What I saw was surely, in effect, darkness, but there is a darkness there deeper than the darkness we imagine. Yet there is no end of the kind we think of. I only come and go along the path between the layers formed as facts connect.

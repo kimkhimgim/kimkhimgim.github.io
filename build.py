@@ -358,7 +358,8 @@ def build():
         ko = render_body(p["body_ko"], p, out_dir, sizes)
         en = render_body(p["body_en"], p, out_dir, sizes) if p["body_en"] else ""
         if en:
-            bodies = f'<div class="body ko">{ko}</div><div class="body en" lang="en">{en}</div>'
+            bodies = (f'<div class="body ko">{ko}</div><div class="body en" lang="en">{en}'
+                      '<p class="note ai">Translated with AI assistance.</p></div>')
         else:
             bodies = (
                 '<p class="en note" lang="en">This post is in Korean only. '

@@ -1,5 +1,6 @@
 ---
 title: 반사되는 시점들
+title_en: Reflected Viewpoints
 date: 2016-06-18
 long: yes
 ---
@@ -20,3 +21,22 @@ long: yes
 
 포토닷 7월호  
 무엇이 무엇이 사진일까
+
+<!-- en -->
+
+The Rosetta mission is a project in which the European Space Agency (ESA) launched the Rosetta spacecraft and its lander, Philae, to explore comet 67P/Churyumov–Gerasimenko. They were launched on March 2, 2004, from French Guiana on an Ariane 5G+ V-158 rocket. After flying about 6.4 billion kilometers over some eleven years, Rosetta arrived at 67P/Churyumov–Gerasimenko on August 6, 2014, and on November 12 dropped the lander Philae onto the comet.
+
+Five kinds of optical instruments are mounted on the bodies of Rosetta and Philae—on Rosetta, OSIRIS (the high-resolution imaging camera, which has a narrow-field and a wide-field camera), NAVCAM (the navigation camera), and VIRTIS (Visible and Infrared Thermal Imaging Spectrometer); on Philae, ÇIVA (Comet Nucleus Infrared and Visible Analyzer) and ROLIS (Rosetta Lander Imaging System)—and each carries out its assigned task according to its distance from the object and its purpose. Most of the images released on the web and in broadcasts were taken by OSIRIS on Rosetta and ROLIS on Philae. In this way, even a fact so far away that it is hard to sense, so far that it is hard to believe it really exists, becomes fact through photographs.
+
+The Seoul Transport Operation and Information Service (@seoultopis) runs a Twitter account. The account was created in March 2010. Most of the images uploaded there are captures of footage from Seoul’s fixed-viewpoint closed-circuit cameras (CCTV). Traffic jams, accidents, and emergencies are spotted, the footage is captured, lines are drawn or words written on top, and the result is shared; most of these images are under 1,000 pixels. They accumulate on the timeline in chronological order. As of June 10, 2016, about 157,000 images had been uploaded.
+
+The images that fixed-viewpoint closed-circuit cameras provide show a rather unfamiliar Seoul, because the cameras were installed to observe the roads from a high viewpoint. At the end of the road, which takes up most of the frame, high-rise buildings and mountains appear. Because the cameras have the clear purpose of checking and managing the flow of the roads that run through the city, the images are made twenty-four hours a day, 365 days a year, day and night, regardless of weather or visibility. There is no knowing how the records made by the countless fixed-viewpoint closed-circuit cameras we pass in the street are stored and managed. Even now, Seoul is being recorded from many viewpoints.
+
+Looking at Seoul’s roads through the timeline, I think of Philae, asleep forever. On landing, Philae’s harpoons failed to fire properly, and it bounced twice before coming to rest. In the end Philae landed in shadow, where it could not charge on solar energy. Its battery ran out after sixty-four hours. As 67P (a comet orbiting the Sun) drew closer to the Sun, Philae woke again after seven months, but after eight contacts of about two minutes it fell asleep forever. Through the photographs made by the optical instruments on Philae, humanity saw the surface of a comet for the first time.
+
+The cameras on the bodies of Rosetta and Philae and the fixed-viewpoint closed-circuit cameras installed in Seoul perform essentially the same function. They were made, and are used, to extend human sensing and cognition. The only difference is that one is in a place hard to sense and the other in a place we often pass through. Looking at the images made by Rosetta, Philae, and Seoul’s closed-circuit cameras, I think about photography. I recall the limits and the labor of something that cannot be made, and cannot operate, without light/energy. I also think anew about how the countless images generated are selected and excluded, used/shared. I picture the administrators who work to prove that it is fact by stitching together photographs of the whole and the parts taken from many viewpoints. I look at the photographic images made by optical instruments on Earth and on 67P in a single timeline, and I connect them.
+
+The images sent from 67P are of ultrahigh resolution. The views of Seoul are of such ultralow resolution that only shapes can be made out. Philae is asleep, and Seoul’s closed-circuit cameras are working. (The European Space Agency announced that Philae’s mission had officially ended. The administrator of the Seoul traffic information Twitter account is uploading posts today as well.) Through this labor I sense, and extend my cognition. Scrolling and pinching in and out over photographs from many viewpoints that hold the whole and the parts, I press the home button, and twenty-eight apps are lined up again. With one quick touch I move somewhere else. When I press the power button, the screen stops emitting light and reflects me, my eyes out of focus.
+
+*Photodot*, July issue  
+What, Oh What, Is a Photograph?

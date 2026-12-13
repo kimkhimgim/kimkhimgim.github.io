@@ -1,5 +1,6 @@
 ---
 title: 클라우드 Cloud
+title_en: Cloud
 date: 2021-03-21
 long: yes
 ---
@@ -12,3 +13,12 @@ long: yes
 사진, 종이에 잉크젯 프린트, 50x75(cm), 2020  
 Cloud_0001-0005  
 Photographs, inkjet print on paper, 50x75(cm), 2020
+
+<!-- en -->
+
+![](1.jpg)
+
+Forty-five percent of Earth’s sky is covered by stratocumulus clouds. The base of these clouds lies at an altitude of about 500 meters, and their tops reach 2,000 meters. When we look up at the clouds, or take photographs while passing through them in an airplane, the clouds are reflecting sunlight and cooling the Earth’s surface. A cloud is a mass of clustered water droplets. It is hard to gauge how heavy a cloud floating in the sky is. This may be the same kind of bewilderment we feel when we cannot know how the things we connect to actually work: portal services, social networks, streaming services like Netflix, vaccine booking systems, digital currencies. For the system called the cloud is designed and operates in the form of a cloud, a mass of clustered water droplets. Today, the carbon dioxide emitted by the use of cloud servers equals that of the entire aviation industry. Since physical movement was restricted by the coronavirus pandemic, contactless contact and connection based on the cloud have increased explosively. Cloud servers will multiply rapidly and emit far more carbon dioxide than the entire aviation industry, beyond comparison. It is said that if carbon dioxide concentrations keep rising and reach a tipping point, stratocumulus clouds could disappear entirely. The water droplets themselves would vanish, and there would be nothing left to imagine, such as how heavy a cloud is. What remains is to grow hotter.
+
+*Cloud_0001–0005*  
+Photographs, inkjet print on paper, 50 × 75 cm, 2020

@@ -38,6 +38,7 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; 
 html[data-lang="ko"] .en { display: none; }
 html[data-lang="en"] .ko { display: none; }
 .note { font-family: var(--mono); font-size: 12px; color: var(--dim); margin: 0 0 1.5rem; }
+.note.ai { margin: 2.5rem 0 0; }
 
 header.site { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--mono); font-size: 13px; letter-spacing: .02em; padding-bottom: 1rem; border-bottom: 1px dotted var(--line); }
 header.site a { text-decoration: none; }
