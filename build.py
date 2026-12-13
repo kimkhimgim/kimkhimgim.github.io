@@ -148,6 +148,8 @@ def parse_post(folder: Path):
         "title_en": meta.get("title_en", ""),
         "tags": [t.strip() for t in meta.get("tags", "").split(",") if t.strip()],
         "draft": meta.get("draft", "").lower() in ("true", "yes", "1"),
+        # 긴 글(작품 스테이트먼트 등): 머리말에 'long: yes'. 목록에 작은 * 표시가 붙는다.
+        "long": meta.get("long", "").lower() in ("true", "yes", "1"),
         "body_ko": body_ko,
         "body_en": body_en,
     }
@@ -258,6 +260,8 @@ def post_list_html(posts, root, short=False):
             t = bi(html.escape(p["title"]), html.escape(p["title_en"]))
         else:
             t = f'<span class="excerpt">{html.escape(p["excerpt"])}</span>'
+        if p["long"]:
+            t = '<span class="mark" title="긴 글">*</span>' + t
         rows.append(
             f'<li><a href="{root}p/{p["slug"]}/index.html">'
             f'<time>{(p["date"][5:] if short else p["date"]).replace("-", ".")}</time>'
