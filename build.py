@@ -41,7 +41,7 @@ SITE_DESC = "빛, 물질, 장치, 지지체, 데이터, 인프라스트럭처에
 SITE_DESC_EN = "Irregular notes on light, matter, apparatus, supports, data, and infrastructure"
 AUTHOR = "김익현 Ikhyun Gim"
 # 영어 켜기: False면 토글이 숨고 한국어로만 보임. 번역이 준비되면 True로.
-ENGLISH = False
+ENGLISH = True
 SITE_URL = "https://kimkhimgim.github.io"  # 개인 도메인으로 옮기면 바꾸기 (RSS용)
 
 MAX_WIDTH = 960           # 디더링 이미지 최대 가로 픽셀
