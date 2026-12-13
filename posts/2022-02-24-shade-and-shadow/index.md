@@ -6,6 +6,12 @@ tags: 스크립트, 인프라스트럭처
 long: yes
 ---
 
+![](1.jpg)
+
+![](2.jpg)
+
+![](3.jpg)
+
 〈그늘과 그림자〉, 2022, 싱글채널 비디오, P3 엘이디 매트릭스, 컬러, 사운드, 25분 30초. 아르코미술관 커미션. 2022 아르코미술관 주제기획전 《투 유: 당신의 방향》(아르코미술관, 2022. 2. 24.–4. 24.) 출품.
 
 \*음영(陰影) 지역은 무선 데이터 통신, GPS 등에서 수신 감도와 속도가 떨어지는 도달 범위 밖의 지역을 의미한다.
@@ -268,6 +274,12 @@ long: yes
 그 세계는 사진을 찍는 순간 생겨난다
 
 <!-- en -->
+
+![](1.jpg)
+
+![](2.jpg)
+
+![](3.jpg)
 
 *Shade and Shadow*, 2022, single-channel video on P3 LED matrix, color, sound, 25 min 30 sec. Commissioned by ARKO Art Center. Exhibited in the 2022 ARKO Art Center Thematic Exhibition *To you: Move Toward Where You Are* (ARKO Art Center, Seoul, February 24–April 24, 2022).
 
