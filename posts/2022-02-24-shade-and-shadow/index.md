@@ -1,14 +1,14 @@
 ---
-title: 그늘과 그림자
-title_en: Shade and Shadow
-date: 2026-12-13
-tags: 작품, 인프라스트럭처
+title: 〈그늘과 그림자〉 스크립트
+title_en: Shade and Shadow (script)
+date: 2022-02-24
+tags: 스크립트, 인프라스트럭처
 long: yes
 ---
 
-\*음영(陰影) 지역은 무선 데이터 통신, GPS 등에서 수신 감도와 속도가 떨어지는 도달 범위 밖의 지역을 의미한다.
+〈그늘과 그림자〉, 2022, 싱글채널 비디오, P3 엘이디 매트릭스, 컬러, 사운드, 25분 30초. 아르코미술관 커미션. 2022 아르코미술관 주제기획전 《투 유: 당신의 방향》(아르코미술관, 2022. 2. 24.–4. 24.) 출품.
 
-〈그늘과 그림자〉, 싱글채널 비디오, P3 엘이디 매트릭스, 컬러, 사운드, 25분 30초, 2022
+\*음영(陰影) 지역은 무선 데이터 통신, GPS 등에서 수신 감도와 속도가 떨어지는 도달 범위 밖의 지역을 의미한다.
 
 지금 사진은 책상에 놓인 노트북 모니터에서, 손에 든 핸드폰에서 밝게 빛나고 있다. 내가 갔던 곳, 만났던 사람, 먹었던 음식, 구매한 물건 대개는 이런 것들이 사진으로 남아 클라우드 서버에 백업되어 있다. 그리고 너무 작아 눈으로 볼 수 없는 것, 너무 멀어 갈 수 없는 곳, 단 한 번도 실제로 본 적 없는 것, 이런 것-다른 사람, 기계가 찍은 것-들도 함께 남아 있다. 전자와 광자 형태의 사진-데이터는 지난 2년간 격리와 봉쇄를 뚫고 구리 케이블과 광섬유 케이블을 지나 나타났다. 달라진 삶의 방식과는 관계없이 사진은 예고도 없이 나타나 밝게 빛을 낸다. 주문한 사물을 받기도 전에 사진이 된 사물의 사진, 클라우드 서버가 알려주는 n 년 전의 추억, 알고리듬이 만든 타임라인을 가득 채운 사진. 나는 밝게 빛나는 사진을 강박적으로 바라보는 일을 멈추고 사진이 온 길의 반대편으로 갈 수 있다면 그곳으로 갈 것이다. 그곳은 아마도 클라우드 서버로 연결된 세계가 아니라 사진이 낸 빛이 만들어 낸 곳일 것이다.
 
@@ -269,9 +269,9 @@ long: yes
 
 <!-- en -->
 
-\*A shadow area (陰影 地域) is an area outside the reach of a wireless data or GPS signal, where reception and speed drop. In English this is usually called a dead zone or coverage gap.
+*Shade and Shadow*, 2022, single-channel video on P3 LED matrix, color, sound, 25 min 30 sec. Commissioned by ARKO Art Center. Exhibited in the 2022 ARKO Art Center Thematic Exhibition *To you: Move Toward Where You Are* (ARKO Art Center, Seoul, February 24–April 24, 2022).
 
-*Shade and Shadow*, single-channel video on P3 LED matrix, color, sound, 25 min 30 sec, 2022
+\*A shadow area (陰影 地域) is an area outside the reach of a wireless data or GPS signal, where reception and speed drop. In English this is usually called a dead zone or coverage gap.
 
 Right now, photographs are glowing brightly on the laptop monitor on my desk and on the phone in my hand. The places I have been, the people I have met, the food I have eaten, the things I have bought: most of these remain as photographs, backed up on cloud servers. Alongside them remain things too small to see with the naked eye, places too far away to go, things I have never actually seen—things photographed by other people and by machines. Over the past two years, photo-data in the form of electrons and photons has pushed through quarantine and lockdown, passing along copper and fiber-optic cables to appear before us. Whatever has changed in the way we live, photographs appear without warning and shine brightly: photographs of things that became photographs before the things themselves arrived, memories from n years ago served up by the cloud server, photographs filling timelines made by algorithms. If I could stop staring compulsively at these shining photographs and go to the other end of the road they came along, I would go there. It would probably not be a world connected to cloud servers, but a place made by the light the photographs gave off.
 
