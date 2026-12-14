@@ -358,8 +358,11 @@ def build():
         ko = render_body(p["body_ko"], p, out_dir, sizes)
         en = render_body(p["body_en"], p, out_dir, sizes) if p["body_en"] else ""
         if en:
+            # 영어 원문을 그대로 쓴 글(한국어 쪽과 같음)에는 번역 표시를 붙이지 않음
+            ai = ('' if p["body_en"].strip() == p["body_ko"].strip()
+                  else '<p class="note ai">Translated with AI assistance.</p>')
             bodies = (f'<div class="body ko">{ko}</div><div class="body en" lang="en">{en}'
-                      '<p class="note ai">Translated with AI assistance.</p></div>')
+                      f'{ai}</div>')
         else:
             bodies = (
                 '<p class="en note" lang="en">This post is in Korean only. '
