@@ -363,6 +363,9 @@ def build():
                   else '<p class="note ai">Translated with AI assistance.</p>')
             bodies = (f'<div class="body ko">{ko}</div><div class="body en" lang="en">{en}'
                       f'{ai}</div>')
+        elif all(l.strip().startswith("![") for l in p["body_ko"].splitlines() if l.strip()):
+            # 사진만 있는 글은 언어와 상관없으므로 안내 문구 없이 그대로
+            bodies = f'<div class="body">{ko}</div>'
         else:
             bodies = (
                 '<p class="en note" lang="en">This post is in Korean only. '
