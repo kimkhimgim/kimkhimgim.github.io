@@ -1,11 +1,29 @@
 <script>
-/* 새로고침하면 맨 위에서 시작. 연도 바로가기(#y2024 등)나 이전 스크롤 위치로 내려가지 않게. */
+/* 스크롤 위치: 새로고침하면 맨 위, 글을 보고 뒤로 오면 보던 자리로.
+   브라우저 자동 복원은 끄고 sessionStorage에 직접 저장·복원한다. */
 (function () {
+  var KEY = "sajinsul:listY";
   var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-  if (!nav || nav.type !== "reload") return;
+  var type = nav ? nav.type : "";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  if (/^#y\d+/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
-  window.scrollTo(0, 0);
+  function save() { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} }
+  window.addEventListener("pagehide", save);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("a")) save();
+  });
+  if (type === "reload") {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    if (/^#y\d+/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (type !== "back_forward") return;
+  var y = 0;
+  try { y = parseInt(sessionStorage.getItem(KEY), 10) || 0; } catch (e) {}
+  if (!y) return;
+  function restore() { window.scrollTo(0, y); }
+  document.addEventListener("DOMContentLoaded", restore);
+  window.addEventListener("load", restore);
 })();
 </script>
 <section class="intro">
