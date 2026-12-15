@@ -11,6 +11,7 @@
     stickers.txt                       NFC 스티커별 입구 설정
     static/style.css                   스타일
     static/voids.js                    태그 페이지의 검은 자리 (꺼진 소자)
+    static/feed.js                     글 아래로 이전 글이 이어지는 피드
     templates/*.html                   틀
     site/                              결과물 (이 폴더를 그대로 서버에 올림)
 
@@ -289,7 +290,7 @@ LANG_FOOT = (
 
 # 휴대폰 브라우저가 예전 스타일·스크립트를 붙들고 있지 않도록
 # 파일 내용이 바뀌면 주소 끝의 ?v= 값도 바뀌게 한다.
-ASSETS = ("style.css", "dither.js", "voids.js")
+ASSETS = ("style.css", "dither.js", "voids.js", "feed.js")
 
 
 def asset_version(name):
@@ -345,13 +346,15 @@ def build():
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "dither.js", OUT / "dither.js")
     shutil.copy(ROOT / "static" / "voids.js", OUT / "voids.js")
+    shutil.copy(ROOT / "static" / "feed.js", OUT / "feed.js")
 
     posts = [parse_post(d) for d in sorted(POSTS.iterdir()) if (d / "index.md").exists()]
     posts = [p for p in posts if not p["draft"]]
     posts.sort(key=lambda p: p["date"], reverse=True)
 
-    # 글 페이지
-    for p in posts:
+    # 글 페이지 (아래로 내리면 바로 이전 글이 이어 붙는다: feed.js)
+    for i, p in enumerate(posts):
+        nxt = posts[i + 1]["slug"] if i + 1 < len(posts) else ""
         out_dir = OUT / "p" / p["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         sizes = {}
@@ -379,6 +382,8 @@ def build():
             date=p["date"].replace("-", "."),
             tags=tags,
             bodies=bodies,
+            next=f"../{nxt}/index.html" if nxt else "",
+            title=html.escape(label(p)),
         )
         f = out_dir / "index.html"
         f.write_text(base(label(p), body, "../../"), encoding="utf-8")

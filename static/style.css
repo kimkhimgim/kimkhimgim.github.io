@@ -119,3 +119,6 @@ figcaption .weight { display: block; font-family: var(--mono); font-size: 11px; 
 
 /* 긴 글 표시 */
 .list .mark { color: var(--dim); margin-right: .4em; }
+
+/* 글 아래로 이어지는 피드: 글과 글 사이 */
+.feed-sep { border: 0; border-top: 1px dotted var(--line); margin: 4rem 0 3rem; }

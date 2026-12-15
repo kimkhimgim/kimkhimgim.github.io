@@ -70,15 +70,23 @@
     for (var i = 0; i < cs.length; i++) render(cs[i]);
   }
 
-  function init() {
-    var cs = document.querySelectorAll("canvas.dither");
+  // root 안에서 아직 시작하지 않은 캔버스만 그린다 (피드로 붙은 글도 이것으로)
+  function load(root) {
+    var cs = (root || document).querySelectorAll("canvas.dither");
     for (var i = 0; i < cs.length; i++) {
       (function (c) {
+        if (c._started) return;
+        c._started = true;
         var im = new Image();
         im.onload = function () { c._img = im; render(c); };
         im.src = c.dataset.src;
       })(cs[i]);
     }
+  }
+  window.ditherIn = load;
+
+  function init() {
+    load(document);
     var t;
     window.addEventListener("resize", function () {
       clearTimeout(t);
