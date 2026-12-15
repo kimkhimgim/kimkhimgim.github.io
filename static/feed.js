@@ -139,12 +139,13 @@
   seen.observe(first);
 })();
 
-// 뒤로가기 버튼: 목록에서 들어왔으면 history.back()으로 돌아가 스크롤 위치를 살리고,
-// 아니면(태그로 바로 들어온 경우 등) 목록 페이지로 이동.
+// 목록 버튼: 목록에서 들어왔으면 history.back()으로, 아니면 목록 페이지로 간다.
+// 어느 쪽이든 목록이 보던 자리로 돌아가도록 표시를 남긴다(목록 페이지가 읽고 지움).
 (function () {
   var b = document.querySelector("a.back");
   if (!b) return;
   b.addEventListener("click", function (e) {
+    try { sessionStorage.setItem("sajinsul:back", "1"); } catch (err) {}
     var r = document.referrer;
     if (r && r.indexOf(location.origin) === 0 && !/\/p\//.test(new URL(r).pathname) && history.length > 1) {
       e.preventDefault();

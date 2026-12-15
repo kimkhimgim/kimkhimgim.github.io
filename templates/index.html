@@ -1,29 +1,43 @@
 <script>
-/* 스크롤 위치: 새로고침하면 맨 위, 글을 보고 뒤로 오면 보던 자리로.
-   브라우저 자동 복원은 끄고 sessionStorage에 직접 저장·복원한다. */
+/* 스크롤 위치: 새로고침하면 맨 위, 글을 보고 돌아오면(스와이프·뒤로 버튼·목록 버튼) 보던 자리로.
+   브라우저 자동 복원은 믿지 않고 sessionStorage에 직접 저장·복원한다.
+   iOS Safari는 뒤로 올 때 페이지를 얼린 채 되살리거나(pageshow persisted),
+   복원한 뒤 맨 위로 다시 올리기도 해서, 잠깐 동안 여러 번 되돌려 놓는다. */
 (function () {
-  var KEY = "sajinsul:listY";
+  var KEY = "sajinsul:listY", BACK = "sajinsul:back";
   var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   var type = nav ? nav.type : "";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
   function save() { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} }
-  window.addEventListener("pagehide", save);
+  var holding = false;
+  window.addEventListener("pagehide", function () { if (!holding) save(); });
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("a")) save();
   });
+  function restore() {
+    var y = parseInt(get(KEY), 10) || 0;
+    del(BACK);
+    if (!y) return;
+    holding = true;
+    var stop = function () { holding = false; ["touchstart", "wheel", "keydown"].forEach(function (t) { window.removeEventListener(t, stop); }); };
+    ["touchstart", "wheel", "keydown"].forEach(function (t) { window.addEventListener(t, stop, { passive: true }); });
+    var go = function () { if (holding && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y); };
+    go();
+    document.addEventListener("DOMContentLoaded", go);
+    window.addEventListener("load", go);
+    [50, 150, 300, 600, 1000].forEach(function (t) { setTimeout(go, t); });
+    setTimeout(stop, 1200);
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) restore(); });
   if (type === "reload") {
-    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    del(KEY); del(BACK);
     if (/^#y\d+/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo(0, 0);
     return;
   }
-  if (type !== "back_forward") return;
-  var y = 0;
-  try { y = parseInt(sessionStorage.getItem(KEY), 10) || 0; } catch (e) {}
-  if (!y) return;
-  function restore() { window.scrollTo(0, y); }
-  document.addEventListener("DOMContentLoaded", restore);
-  window.addEventListener("load", restore);
+  if (type === "back_forward" || get(BACK)) restore();
 })();
 </script>
 <section class="intro">
