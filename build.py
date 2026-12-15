@@ -352,9 +352,10 @@ def build():
     posts = [p for p in posts if not p["draft"]]
     posts.sort(key=lambda p: p["date"], reverse=True)
 
-    # 글 페이지 (아래로 내리면 바로 이전 글이 이어 붙는다: feed.js)
+    # 글 페이지 (아래로 내리면 이전 글, 위로 올리면 다음(새) 글이 이어 붙는다: feed.js)
     for i, p in enumerate(posts):
         nxt = posts[i + 1]["slug"] if i + 1 < len(posts) else ""
+        prv = posts[i - 1]["slug"] if i > 0 else ""
         out_dir = OUT / "p" / p["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         sizes = {}
@@ -383,6 +384,7 @@ def build():
             tags=tags,
             bodies=bodies,
             next=f"../{nxt}/index.html" if nxt else "",
+            prev=f"../{prv}/index.html" if prv else "",
             title=html.escape(label(p)),
         )
         f = out_dir / "index.html"
