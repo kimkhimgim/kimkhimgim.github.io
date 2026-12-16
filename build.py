@@ -11,7 +11,7 @@
     stickers.txt                       NFC 스티커별 입구 설정
     static/style.css                   스타일
     static/voids.js                    태그 페이지의 검은 자리 (꺼진 소자)
-    static/feed.js                     글 아래로 이전 글이 이어지는 피드
+    static/nav.js                      목록 버튼이 목록의 보던 자리로 돌아가게
     templates/*.html                   틀
     site/                              결과물 (이 폴더를 그대로 서버에 올림)
 
@@ -169,6 +169,22 @@ def excerpt(md, n=90):
     return f"이미지 {imgs}장" if imgs else ""
 
 
+def pager(older, newer):
+    """글 끝 이동 막대: 이전 글(더 오래된 글) · 목록 · 다음 글(더 새 글)."""
+    def link(q, cls, ko, en, arrow_left):
+        if not q:
+            return f'<span class="{cls}"></span>'
+        d = f'<time>{q["date"].replace("-", ".")}</time>'
+        word = bi(ko, en)
+        inner = f'← {word}{d}' if arrow_left else f'{word} →{d}'
+        return f'<a class="{cls}" href="../{q["slug"]}/index.html">{inner}</a>'
+    return ('<nav class="pager" aria-label="글 이동 Post navigation">'
+            + link(older, "older", "이전 글", "Previous", True)
+            + f'<a class="to-list" href="../../index.html">{bi("목록", "Index")}</a>'
+            + link(newer, "newer", "다음 글", "Next", False)
+            + '</nav>')
+
+
 def label(p):
     return p["title"] or p["excerpt"]
 
@@ -290,7 +306,7 @@ LANG_FOOT = (
 
 # 휴대폰 브라우저가 예전 스타일·스크립트를 붙들고 있지 않도록
 # 파일 내용이 바뀌면 주소 끝의 ?v= 값도 바뀌게 한다.
-ASSETS = ("style.css", "dither.js", "voids.js", "feed.js")
+ASSETS = ("style.css", "dither.js", "voids.js", "nav.js")
 
 
 def asset_version(name):
@@ -346,16 +362,16 @@ def build():
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "static" / "dither.js", OUT / "dither.js")
     shutil.copy(ROOT / "static" / "voids.js", OUT / "voids.js")
-    shutil.copy(ROOT / "static" / "feed.js", OUT / "feed.js")
+    shutil.copy(ROOT / "static" / "nav.js", OUT / "nav.js")
 
     posts = [parse_post(d) for d in sorted(POSTS.iterdir()) if (d / "index.md").exists()]
     posts = [p for p in posts if not p["draft"]]
     posts.sort(key=lambda p: p["date"], reverse=True)
 
-    # 글 페이지 (아래로 내리면 이전 글, 위로 올리면 다음(새) 글이 이어 붙는다: feed.js)
+    # 글 페이지 (글 끝에 이전 글 / 목록 / 다음 글)
     for i, p in enumerate(posts):
-        nxt = posts[i + 1]["slug"] if i + 1 < len(posts) else ""
-        prv = posts[i - 1]["slug"] if i > 0 else ""
+        older = posts[i + 1] if i + 1 < len(posts) else None
+        newer = posts[i - 1] if i > 0 else None
         out_dir = OUT / "p" / p["slug"]
         out_dir.mkdir(parents=True, exist_ok=True)
         sizes = {}
@@ -383,9 +399,7 @@ def build():
             date=p["date"].replace("-", "."),
             tags=tags,
             bodies=bodies,
-            next=f"../{nxt}/index.html" if nxt else "",
-            prev=f"../{prv}/index.html" if prv else "",
-            title=html.escape(label(p)),
+            pager=pager(older, newer),
         )
         f = out_dir / "index.html"
         f.write_text(base(label(p), body, "../../"), encoding="utf-8")
