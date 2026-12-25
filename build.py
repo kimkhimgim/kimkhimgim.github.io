@@ -122,6 +122,26 @@ def gray_source(src: Path, dst: Path):
     im.save(dst, quality=55, optimize=True, progressive=True)
 
 
+# ── 이미지 캐시 ─────────────────────────────────────
+# 디더링(파이썬 반복문)이 빌드 시간의 대부분이라, 원본 내용 + 설정의 해시로
+# .cache/img/ 에 결과를 두고 다시 쓴다. GitHub Actions도 이 폴더를 캐시한다.
+CACHE = ROOT / ".cache" / "img"
+
+
+def cached_images(src_path: Path, dst: Path, gsrc: Path):
+    key = hashlib.sha1(src_path.read_bytes() + repr(
+        (MAX_WIDTH, MAX_HEIGHT, DITHER, INK, PAPER, SOURCE_MAX)).encode()).hexdigest()
+    c_png, c_jpg = CACHE / f"{key}.png", CACHE / f"{key}.g.jpg"
+    if not c_png.exists():
+        dither(src_path, c_png)
+    if not c_jpg.exists():
+        gray_source(src_path, c_jpg)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(c_png, dst)
+    shutil.copyfile(c_jpg, gsrc)
+    return Image.open(c_png).size
+
+
 # ── 글 읽기 ─────────────────────────────────────────
 def parse_post(folder: Path):
     text = (folder / "index.md").read_text(encoding="utf-8")
@@ -204,16 +224,8 @@ def render_body(md_text, post, out_dir: Path, sizes: dict):
             return m.group(0)
         stem = Path(src).stem
         dst = out_dir / f"{stem}.png"
-        _src = ImageOps.exif_transpose(Image.open(src_path))
-        want_w = round(_src.width * min(MAX_WIDTH / _src.width, MAX_HEIGHT / _src.height, 1))
-        if (not dst.exists() or dst.stat().st_mtime < src_path.stat().st_mtime
-                or Image.open(dst).width != want_w):
-            w, h = dither(src_path, dst)
-        else:
-            w, h = Image.open(dst).size
         gsrc = out_dir / f"{stem}.g.jpg"
-        if not gsrc.exists() or gsrc.stat().st_mtime < src_path.stat().st_mtime:
-            gray_source(src_path, gsrc)
+        w, h = cached_images(src_path, dst, gsrc)
         orig, sent = src_path.stat().st_size, gsrc.stat().st_size
         sizes[gsrc] = sent
         a = html.escape(alt)

@@ -23,7 +23,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/*.yml
       - run: pip install pillow numpy markdown
+      # 디더링 결과 캐시: 새로 올린 사진만 디더링한다
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: img-${{ hashFiles('posts/**') }}
+          restore-keys: img-
       - run: python build.py
       - uses: actions/upload-pages-artifact@v3
         with:
